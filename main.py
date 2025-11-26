@@ -56,7 +56,7 @@ def main():
             user_input = input("\nВведите цвет в шестнадцатеричном формате: ").strip()
             
             # Проверяем команды выхода
-            if user_input.lower() in ('quit', 'exit', 'выход'):
+            if user_input.lower() in ('quit', 'exit', 'выход','q','e','ex'):
                 print("Завершение работы программы.")
                 break
 
