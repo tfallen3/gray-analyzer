@@ -11,6 +11,25 @@ def is_gray(hex_color: str) -> bool:
 
     return r == g == b
 
+def to_gray(hex_color: str) -> Tuple[int,int,int]:
+    _validate_hex_input(hex_color)
+
+    r_hex = hex_color[1:3]
+    g_hex = hex_color[3:5]
+    b_hex = hex_color[5:7]
+
+    r_dec = int(r_hex,16)
+    g_dec = int(g_hex,16)
+    b_dec = int(b_hex,16)
+
+    gray_value = (r_dec + g_dec + b_dec) // 3
+
+    dr = gray_value - r_dec
+    dg = gray_value - g_dec
+    db = gray_value - b_dec
+    
+    return dr, dg, db
+
 def _validate_hex_input(hex_color: str) -> None:
     if not isinstance(hex_color, str):
         raise ValueError("Входной аргумент должен быть строкой")
@@ -40,7 +59,22 @@ def main():
             if user_input.lower() in ('quit', 'exit', 'выход'):
                 print("Завершение работы программы.")
                 break
-                
+
+                    # Пропускаем пустые строки
+            if not user_input:
+                continue
+            
+            # Проверяем и анализируем цвет
+            if is_gray(user_input):
+                print(f"Цвет {user_input} ЯВЛЯЕТСЯ серым")
+            else:
+                print(f"Цвет {user_input} НЕ является серым")
+                dr, dg, db = to_gray(user_input)
+                print(f"Чтобы сделать цвет серым, нужно прибавить:")
+                print(f"  К красной составляющей: {dr}")
+                print(f"  К зеленой составляющей: {dg}") 
+                print(f"  К синей составляющей: {db}")
+
         except ValueError as e:
             print(f"Ошибка ввода: {e}")
             print("Пожалуйста, используйте формат: #RRGGBB")
